@@ -1,5 +1,6 @@
 # Approved payment separation and launch changes
 
+- [ ] Complete the account/subscription removal audit and obtain approval before implementation.
 - [x] Grant permanent developer entitlements to both requested verified accounts.
 - [x] Add managed Google sign-in to Settings account access and the account page.
 - [ ] Verify Google button handling and both developer entitlement records.
