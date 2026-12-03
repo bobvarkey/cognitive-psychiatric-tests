@@ -43,6 +43,18 @@ export const assessments: Assessment[] = [
     items: 11,
   },
   {
+    id: 'combined-cognitive-screen',
+    name: 'Combined Cognitive Score Form',
+    abbreviation: 'MMSE+MoCA+Mini-ACE+FAB',
+    description: 'One shared domain grid scoring MMSE, MoCA, Mini-ACE and FAB separately in a single entry pass, with MoCA education adjustment',
+    category: ASSESSMENT_CATEGORIES.COGNITIVE,
+    subcategory: 'Combined Screening',
+    component: null,
+    icon: '🧩',
+    duration: '30-40 min',
+    items: 29,
+  },
+  {
     id: 'cognitive-syndromes',
     name: 'Cognitive Syndromes Assessment',
     abbreviation: 'CSA',

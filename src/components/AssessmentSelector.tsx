@@ -92,6 +92,7 @@ const SsriAdverseEventsAssessment = lazy(() => import('@/components/SsriAdverseE
 const OpdPsychEvalAssessment = lazy(() => import('@/components/OpdPsychEvalAssessment').then((m) => ({ default: m.OpdPsychEvalAssessment })));
 const AdhdOutpatientFlowAssessment = lazy(() => import('@/components/AdhdOutpatientFlowAssessment').then((m) => ({ default: m.AdhdOutpatientFlowAssessment })));
 const PsychiatricTriageAssessment = lazy(() => import('@/components/PsychiatricTriageAssessment').then((m) => ({ default: m.PsychiatricTriageAssessment })));
+const CombinedCognitiveAssessment = lazy(() => import('@/components/CombinedCognitiveAssessment').then((m) => ({ default: m.CombinedCognitiveAssessment })));
 import { PSYCHOSIS_SCALES } from '@/data/psychosisScales';
 import { ADHD_SCREENERS } from '@/data/adhdScreenerScales';
 import { ASSESSMENT_REFERENCES } from '@/data/assessmentReferences';
@@ -156,6 +157,7 @@ export type AssessmentKey =
   | 'ciwa-ar' | 'sds' | 'smds-sf' | 'antipsychotic-metabolic' | 'ssri-adverse'
   | 'audit-c' | 'alcohol-symptom-checklist' | 'alcohol-screening-approach'
   | 'chs' | 'fibromyalgia' | 'brain-fog' | 'somaticDelusions'
+  | 'combined-cognitive'
   | 'ftnd' | 'nicotine-scales';
 
 export type Category =
@@ -194,6 +196,8 @@ export const assessments: AssessmentInfo[] = [
   { key: 'tulia', name: 'TULIA', subtitle: 'Apraxia Screen', icon: Hand, gradient: 'from-teal-500 to-cyan-600', category: ['cognitive'], description: 'TULIA — Test of Upper Limb Apraxia; 48-item gesture battery covering meaningless, intransitive and transitive movements.' },
   { key: 'callosal', name: 'CDS', subtitle: 'Callosal Disconnection', icon: Brain, gradient: 'from-indigo-500 to-purple-600', category: ['cognitive'], description: 'CDS — Callosal Disconnection Syndrome ("split-brain") bedside tests: left-hand tactile anomia, agraphia, apraxia, alien-hand sign and left-visual-field anomia.' },
   { key: 'consciousness', name: 'Coma & Consciousness', subtitle: 'GCS · FOUR · RASS · ABS', icon: Activity, gradient: 'from-slate-600 to-zinc-700', category: ['cognitive'], description: 'Bedside scales of consciousness, sedation and agitation: Glasgow Coma Scale (GCS), FOUR Score for intubated patients, Richmond Agitation–Sedation Scale (RASS), and Agitated Behavior Scale (ABS) for traumatic brain injury.' },
+  // ─── Combined cognitive battery ───
+  { key: 'combined-cognitive', name: 'Combined Cognitive', subtitle: 'MMSE · MoCA · Mini-ACE · FAB', icon: Brain, gradient: 'from-teal-500 to-emerald-600', category: ['cognitive'], description: 'Combined Cognitive Score Form — one shared domain grid scores MMSE, MoCA, Mini-ACE and FAB separately in a single entry pass (30/30/30-point and 18/18 frontal battery), with MoCA education adjustment.' },
   // ─── Psychosis ───
   { key: 'delusions', name: 'Delusions', subtitle: 'Delusional Themes', icon: Eye, gradient: 'from-rose-500 to-red-600', category: ['psychosis'], description: 'Checklist of common delusional themes (persecutory, grandiose, somatic, etc.) to aid clinical characterisation.' },
   { key: 'late-onset-psychosis', name: 'Late-Onset Psychosis', subtitle: 'Classification & Workup', icon: Brain, gradient: 'from-indigo-500 to-purple-600', category: ['psychosis'], description: 'Decision-support tool for new-onset psychosis in later life — classifies delirium, dementia-related, secondary/organic, substance-induced, mood-related and late-onset schizophrenia spectrum presentations, with a full history, laboratory, targeted, neuroimaging and risk-management workup checklist.' },
@@ -636,8 +640,9 @@ export const AssessmentSelector = () => {
       'nicotine-scales': true,
       'antipsychotic-metabolic': true,
       'ssri-adverse': true,
-      chs: true,
+      'chs': true,
       somaticDelusions: true,
+      'combined-cognitive': true,
       'brain-fog': true,
       'late-onset-psychosis': true,
       fibromyalgia: true,
@@ -731,6 +736,7 @@ export const AssessmentSelector = () => {
         'ssri-adverse': SsriAdverseEventsAssessment,
         chs: ChsAssessment,
         somaticDelusions: SomaticDelusionsAssessment,
+        'combined-cognitive': CombinedCognitiveAssessment,
         'brain-fog': BrainFogAssessment,
         'late-onset-psychosis': LateOnsetPsychosisAssessment,
         fibromyalgia: FibromyalgiaAssessment,
