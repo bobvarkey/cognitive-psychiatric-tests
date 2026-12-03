@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
 import { PatientInfoForm } from '@/components/PatientInfoForm';
 import { ExportButtons } from './ExportButtons';
+import { FabReferenceText } from './FabReferenceText';
 import type { ReportData } from '@/utils/reportGenerator';
 import {
   Grid3x3, Calculator, AlertTriangle, Info, ExternalLink,
@@ -482,6 +483,8 @@ export const CombinedCognitiveAssessment: React.FC<{ onBack?: () => void }> = ()
           </div>
         </CardContent>
       </Card>
+
+      <FabReferenceText />
 
       <ExportButtons data={reportData} />
 
