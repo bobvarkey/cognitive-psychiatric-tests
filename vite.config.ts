@@ -100,8 +100,9 @@ export default defineConfig(({ mode }) => {
         ]
       },
       workbox: {
-        // Precache only the app shell; large images are cached at runtime instead
-        globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
+        // Precache only the app shell; large images are cached at runtime instead.
+        // PDFs (printable clinical forms) are precached so they print offline.
+        globPatterns: ['**/*.{js,css,html,ico,svg,woff2,pdf}'],
         navigateFallbackDenylist: [/^\/~oauth/],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         runtimeCaching: [

@@ -10,7 +10,7 @@ import { ExportButtons } from './ExportButtons';
 import { FabReferenceText } from './FabReferenceText';
 import type { ReportData } from '@/utils/reportGenerator';
 import {
-  Grid3x3, Calculator, AlertTriangle, Info, ExternalLink,
+  Grid3x3, Calculator, AlertTriangle, Info, ExternalLink, Printer,
 } from 'lucide-react';
 
 type TestId = 'mmse' | 'moca' | 'miniace' | 'fab';
@@ -485,6 +485,38 @@ export const CombinedCognitiveAssessment: React.FC<{ onBack?: () => void }> = ()
       </Card>
 
       <FabReferenceText />
+
+      {/* Printable paper form */}
+      <Card className="shadow-md border-0">
+        <CardHeader>
+          <CardTitle className="text-lg flex items-center gap-2">
+            <Printer className="h-4 w-4 text-primary" /> Printable paper form
+          </CardTitle>
+          <CardDescription>
+            Blank print-and-fill version of this grid — one page with the shared domain table,
+            write-in totals with the MoCA education correction, and reference cutoffs. Print it
+            for bedside use, then transcribe into the digital grid.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          <div className="flex flex-wrap gap-2 print:hidden">
+            <Button variant="outline" size="sm" asChild>
+              <a href="/combined-cognitive-scoring-form.pdf" target="_blank" rel="noopener noreferrer">
+                <Printer className="h-4 w-4 mr-1" /> Open &amp; print PDF
+              </a>
+            </Button>
+            <Button variant="outline" size="sm" asChild>
+              <a href="/combined-cognitive-scoring-form.pdf" download="combined-cognitive-scoring-form.pdf">
+                <Info className="h-4 w-4 mr-1" /> Download
+              </a>
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            The form ships with the app and stays available offline (service-worker precache);
+            printing requires no network.
+          </p>
+        </CardContent>
+      </Card>
 
       <ExportButtons data={reportData} />
 
