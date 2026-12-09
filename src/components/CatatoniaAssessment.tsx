@@ -13,6 +13,7 @@ import { LanguageToggle } from './LanguageToggle';
 import { PatientInfoForm } from '@/components/PatientInfoForm';
 import { Dsm5CatatoniaCriteria } from './Dsm5CatatoniaCriteria';
 import { AssessmentReference } from './AssessmentReference';
+import { CatatoniaExplanatoryNote } from './CatatoniaExplanatoryNote';
 
 interface CatatoniaAssessmentProps {
   onBack?: () => void;
@@ -312,6 +313,7 @@ export const CatatoniaAssessment = ({ onBack }: CatatoniaAssessmentProps) => {
                 <Dsm5CatatoniaCriteria />
               </TabsContent>
             </Tabs>
+            <CatatoniaExplanatoryNote />
           </CardContent>
         </Card>
       </div>

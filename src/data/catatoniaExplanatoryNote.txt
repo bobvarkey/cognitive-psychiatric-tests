@@ -1,0 +1,51 @@
+Catatonia is a condition in which the brain temporarily loses its ability to properly control movement, speech and responses to the outside world.
+
+Imagine the brain has an accelerator, a brake and a gear-changing system. In catatonia, these systems become poorly coordinated. A person may become completely frozen, excessively active or stuck repeating the same action.
+
+What does catatonia look like?
+
+Feature	Simple explanation
+Stupor	Appears awake but barely moves or responds
+Mutism	Does not speak
+Posturing	Maintains an unusual position for a long time
+Waxy flexibility	Limbs remain in positions in which they are placed
+Negativism	Resists or fails to respond to instructions
+Echolalia	Repeats another person’s words
+Echopraxia	Copies another person’s movements
+Stereotypy	Repeatedly performs the same purposeless movement
+Excitement	Excessive, apparently purposeless motor activity
+
+What happens inside the brain?
+
+Proposed neurobiological model. The precise mechanisms remain incompletely understood.
+
+Catatonia is thought to involve dysfunction of GABA, glutamate and dopamine signalling within motor and behavioural circuits.
+
+What causes it?
+
+Catatonia is not exclusively a psychiatric disorder.
+
+* Psychiatric: Severe depression, bipolar disorder and schizophrenia.
+* Neurological: Anti-NMDA receptor encephalitis, epilepsy and other encephalopathies.
+* Medical: Metabolic disturbances, infections and systemic autoimmune disorders.
+* Drug-related: Dopamine-blocking drugs or abrupt withdrawal of benzodiazepines or clozapine.
+
+How is it diagnosed and treated?
+
+Intervention	Purpose
+DSM-5-TR criteria	At least 3 of 12 characteristic features
+Bush-Francis Catatonia Rating Scale	Screening and severity assessment
+Lorazepam challenge (1–2 mg IV)	Rapid improvement supports the diagnosis
+Lorazepam treatment	First-line pharmacological therapy
+Electroconvulsive therapy (ECT)	Severe, malignant or refractory catatonia
+Treatment of underlying cause	Essential for sustained recovery
+
+Why does lorazepam work?
+
+Lorazepam enhances GABA-A receptor-mediated inhibition. Paradoxically, a patient who is completely immobile may start moving, speaking and interacting within minutes of receiving it. It may help restore coordinated activity within dysfunctional motor circuits rather than simply sedating the patient.
+
+Malignant catatonia
+
+Catatonia accompanied by fever, rigidity, autonomic instability and altered consciousness is a potentially life-threatening medical emergency. It can overlap clinically with neuroleptic malignant syndrome.
+
+The simplest way to remember it: Catatonia is a disorder of the interface between intention and action. The patient may be conscious and aware but unable to translate intention into normal behaviour. It is not necessarily a voluntary refusal to respond.
