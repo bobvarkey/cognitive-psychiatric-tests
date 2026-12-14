@@ -30,6 +30,10 @@ import {
   FRONTAL_BEDSIDE_CHECKLIST_ID,
   FRONTAL_FAB_ID,
 } from '@/components/FrontalBedsideChecklist';
+import {
+  FrontalLobeSyndromesImage,
+  FRONTAL_LOBE_SYNDROMES_ID,
+} from '@/components/FrontalLobeSyndromesImage';
 
 interface LobarFunctionsAssessmentProps {
   onBack: () => void;
@@ -69,8 +73,8 @@ function statusLabelClass(status: ResponseStatus): string {
 
 export default function LobarFunctionsAssessment({ onBack }: LobarFunctionsAssessmentProps) {
   const { isMl } = useLanguage();
-  // Deep links to the frontal checklist / FAB anchors open the Frontal tab.
-  const frontalAnchor = [FRONTAL_BEDSIDE_CHECKLIST_ID, FRONTAL_FAB_ID].find(
+  // Deep links to the frontal syndromes image / checklist / FAB anchors open the Frontal tab.
+  const frontalAnchor = [FRONTAL_LOBE_SYNDROMES_ID, FRONTAL_BEDSIDE_CHECKLIST_ID, FRONTAL_FAB_ID].find(
     (id) => typeof window !== 'undefined' && window.location.hash === `#${id}`,
   );
   const [activeTab, setActiveTab] = useState(frontalAnchor ? 'frontal' : LOBAR_TAB_ORDER[0].id);
@@ -493,6 +497,7 @@ export default function LobarFunctionsAssessment({ onBack }: LobarFunctionsAsses
 
           {LOBAR_LOBES.map((lobe) => (
             <TabsContent key={lobe.id} value={lobe.id} className="space-y-4">
+              {lobe.id === 'frontal' && <FrontalLobeSyndromesImage />}
               <Card>
                 <CardHeader>
                   <CardTitle className="text-xl">{lobe.title}</CardTitle>
