@@ -40,6 +40,7 @@ const AdamAssessment = lazy(() => import('@/components/AdamAssessment').then((m)
 const HunterAssessment = lazy(() => import('@/components/HunterAssessment').then((m) => ({ default: m.HunterAssessment })));
 const AdverseEffectsAssessment = lazy(() => import('@/components/AdverseEffectsAssessment').then((m) => ({ default: m.AdverseEffectsAssessment })));
 const LobarFunctionsAssessment = lazy(() => import('@/components/LobarFunctionsAssessment'));
+const FrontalLobeAssessment = lazy(() => import('@/components/FrontalLobeAssessment'));
 const ChsAssessment = lazy(() => import('@/components/ChsAssessment').then((m) => ({ default: m.ChsAssessment })));
 const SomaticDelusionsAssessment = lazy(() => import('@/components/SomaticDelusionsAssessment').then((m) => ({ default: m.SomaticDelusionsAssessment })));
 const CognitiveSyndromesAssessment = lazy(() => import('@/components/CognitiveSyndromesAssessment').then((m) => ({ default: m.CognitiveSyndromesAssessment })));
@@ -142,7 +143,7 @@ export type AssessmentKey =
   | 'daphne6' | 'minicog' | 'hare' | 'adhd' | 'tulia' | 'msibpd' | 'triage'
   | 'hamd' | 'hama' | 'delusions' | 'fab' | 'dpdr' | 'pcl5' | 'pss'
   | 'dementia' | 'catatonia' | 'stressScreening' | 'fallRisk' | 'miniace'
-  | 'nms' | 'mmpi' | 'adam' | 'hunter' | 'smarts' | 'adverseEffects' | 'lobarFunctions' | 'occipitalTesting' | 'foodNoiseScale' | 'cognitiveSyndromes' | 'callosal' | 'mse' | 'moca' | 'consciousness' | 'substance' | 'iqcode' | 'acb'
+  | 'nms' | 'mmpi' | 'adam' | 'hunter' | 'smarts' | 'adverseEffects' | 'lobarFunctions' | 'frontalLobe' | 'occipitalTesting' | 'foodNoiseScale' | 'cognitiveSyndromes' | 'callosal' | 'mse' | 'moca' | 'consciousness' | 'substance' | 'iqcode' | 'acb'
   | 'bprs' | 'sapsSans' | 'crdpss' | 'sops' | 'psyrats' | 'vagus'
   | 'asrs6' | 'asrs18' | 'vanderbilt' | 'adhdScreener'
   | 'bdi' | 'ybocs' | 'ipde' | 'cage' | 'cows' | 'simpsonAngus' | 'eprs' | 'panss'
@@ -278,6 +279,7 @@ export const assessments: AssessmentInfo[] = [
   // ─── Adverse Reactions ───
   { key: 'nms', name: 'NMS', subtitle: 'Malignant Syndrome', icon: ThermometerSun, gradient: 'from-red-600 to-rose-700', category: ['adverse'], description: 'NMS — Neuroleptic Malignant Syndrome assessment (rigidity, hyperthermia, autonomic instability, altered mental state).' },
   { key: 'lobarFunctions', name: 'Lobar Functions', subtitle: 'Cortical Localization', icon: Brain, gradient: 'from-indigo-500 to-violet-600', category: ['cognitive'], description: 'Bedside testing and localization of cerebral lobar functions: frontal, parietal, temporal, and occipital lobes.' },
+  { key: 'frontalLobe', name: 'Frontal Lobe', subtitle: 'Executive', icon: Brain, gradient: 'from-sky-500 to-indigo-600', category: ['cognitive'], description: '' },
   { key: 'acb', name: 'ACB Scale', subtitle: 'Anticholinergic Burden', icon: Pill, gradient: 'from-violet-500 to-indigo-600', category: ['cognitive'], description: 'Anticholinergic Burden calculator — add regular medicines (generic or brand) to total their anticholinergic scores (0–3 each). A total of 3 or more is linked to higher risk of cognitive impairment, falls and mortality in older adults.' },
   { key: 'hunter', name: 'Hunter Criteria', subtitle: 'Serotonin Syndrome', icon: FlaskConical, gradient: 'from-rose-500 to-pink-600', category: ['adverse'], description: 'Hunter Serotonin Toxicity Criteria — diagnostic decision rule for serotonin syndrome.' },
   { key: 'smarts', name: 'SMARTS', subtitle: 'Treatment Side Effects', icon: ClipboardList, gradient: 'from-orange-500 to-amber-500', category: ['adverse'], description: 'SMARTS — Systematic Monitoring of Adverse events Related to TreatmentS; patient-reported side-effect checklist.' },
@@ -574,7 +576,7 @@ export const AssessmentSelector = () => {
       adhd: true, msibpd: true, hamd: true, hama: true, pss: true,
       dementia: true, catatonia: true, stressScreening: true,
       fallRisk: true, miniace: true, nms: true, mmpi: true, adam: true,
-      hunter: true, smarts: true, adverseEffects: true, lobarFunctions: true, occipitalTesting: true, foodNoiseScale: true, cognitiveSyndromes: true,
+      hunter: true, smarts: true, adverseEffects: true, lobarFunctions: true, frontalLobe: true, occipitalTesting: true, foodNoiseScale: true, cognitiveSyndromes: true,
       callosal: true,
       mse: true,
       moca: true,
@@ -640,6 +642,7 @@ export const AssessmentSelector = () => {
         adam: AdamAssessment,
         hunter: HunterAssessment,
         lobarFunctions: LobarFunctionsAssessment,
+        frontalLobe: FrontalLobeAssessment,
         smarts: SmartsAssessment,
         adverseEffects: AdverseEffectsAssessment,
         callosal: CallosalAssessment,
@@ -1005,17 +1008,19 @@ export const AssessmentSelector = () => {
                               </div>
                             </button>
                           </TooltipTrigger>
-                          <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
-                            <div className="space-y-2">
-                              <p>{a.description}</p>
-                              {reference && (
-                                <p className="border-t border-border pt-2 text-muted-foreground">
-                                  <span className="font-semibold text-foreground">Citation: </span>
-                                  {reference.citation}
-                                </p>
-                              )}
-                            </div>
-                          </TooltipContent>
+                          {(a.description || reference) && (
+                            <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
+                              <div className="space-y-2">
+                                {a.description && <p>{a.description}</p>}
+                                {reference && (
+                                  <p className="border-t border-border pt-2 text-muted-foreground">
+                                    <span className="font-semibold text-foreground">Citation: </span>
+                                    {reference.citation}
+                                  </p>
+                                )}
+                              </div>
+                            </TooltipContent>
+                          )}
                         </Tooltip>
                       );
                     };

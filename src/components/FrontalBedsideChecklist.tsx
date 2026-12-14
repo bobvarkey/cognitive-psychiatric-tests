@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { copyResultsToClipboard } from '@/lib/copyResults';
 import { cn } from '@/lib/utils';
+import { FRONTAL_BEDSIDE_CHECKLIST_ID, FRONTAL_FAB_ID } from '@/data/frontalAnchors';
 import { FRONTAL_BEDSIDE_CHECKLIST as CHECKLIST, FRONTAL_FAB as FAB } from '@/data/frontalBedsideChecklist';
 import {
   buildChecklistReport,
@@ -19,8 +20,6 @@ import {
   type FabScores,
 } from '@/lib/frontalBedsideChecklist';
 
-export const FRONTAL_BEDSIDE_CHECKLIST_ID = 'frontal-bedside-checklist';
-export const FRONTAL_FAB_ID = 'frontal-fab';
 
 type CopiedTarget = 'clinical' | 'fab' | null;
 

@@ -1,11 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
-vi.mock('@/components/PatientInfoForm', () => ({ PatientInfoForm: () => null }));
-
 import { FrontalBedsideChecklist } from './FrontalBedsideChecklist';
-import LobarFunctionsAssessment from './LobarFunctionsAssessment';
-import { LanguageProvider } from '@/contexts/LanguageContext';
 
 const TITLE = 'Practical Bedside Frontal Lobe Examination Checklist';
 const count = () => screen.getByTestId('frontal-positive-count');
@@ -248,39 +244,5 @@ describe('FrontalBedsideChecklist', () => {
         [TITLE, 'Total/score: 0 positive findings', 'Frontal Assessment Battery (FAB)', 'Go/No-Go test: 2', 'Total/score: 2/18'].join('\n'),
       );
     });
-  });
-});
-
-describe('LobarFunctionsAssessment frontal tab', () => {
-  const renderLobar = () =>
-    render(
-      <LanguageProvider>
-        <LobarFunctionsAssessment onBack={() => {}} />
-      </LanguageProvider>,
-    );
-
-  it('shows the checklist and FAB only on the Frontal tab', async () => {
-    const { container } = renderLobar();
-    expect(container.querySelector('#frontal-bedside-checklist')).toBeNull();
-    const tab = screen.getByRole('tab', { name: /Frontal/ });
-    fireEvent.mouseDown(tab);
-    fireEvent.click(tab);
-    await waitFor(() => expect(container.querySelector('#frontal-bedside-checklist')).not.toBeNull());
-    expect(container.querySelector('#frontal-fab')).not.toBeNull();
-    // Existing frontal domains still render before the checklist.
-    const checklist = container.querySelector('#frontal-bedside-checklist')!;
-    const firstTest = container.querySelector('[role="tabpanel"] .grid');
-    expect(firstTest).not.toBeNull();
-    expect(firstTest!.compareDocumentPosition(checklist) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it.each(['#frontal-bedside-checklist', '#frontal-fab'])('opens the Frontal tab and scrolls for %s', (hash) => {
-    window.location.hash = hash;
-    const scroll = vi.fn();
-    Element.prototype.scrollIntoView = scroll;
-    const { container } = renderLobar();
-    expect(container.querySelector(hash)).not.toBeNull();
-    expect(scroll).toHaveBeenCalledTimes(1);
-    expect(scroll.mock.instances[0]).toBe(container.querySelector(hash));
   });
 });

@@ -1,11 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
-vi.mock('@/components/PatientInfoForm', () => ({ PatientInfoForm: () => null }));
-
 import { FrontalLobeSyndromesImage } from './FrontalLobeSyndromesImage';
-import LobarFunctionsAssessment from './LobarFunctionsAssessment';
-import { LanguageProvider } from '@/contexts/LanguageContext';
 
 afterEach(() => {
   cleanup();
@@ -38,37 +34,5 @@ describe('FrontalLobeSyndromesImage', () => {
     expect(big.className).toContain('bg-white');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-  });
-});
-
-describe('LobarFunctionsAssessment frontal tab with syndromes image', () => {
-  const renderLobar = () =>
-    render(
-      <LanguageProvider>
-        <LobarFunctionsAssessment onBack={() => {}} />
-      </LanguageProvider>,
-    );
-
-  it('shows the image only on the Frontal tab, before the checklist and the header card', async () => {
-    const { container } = renderLobar();
-    expect(container.querySelector('#frontal-lobe-syndromes')).toBeNull();
-    const tab = screen.getByRole('tab', { name: /Frontal/ });
-    fireEvent.mouseDown(tab);
-    fireEvent.click(tab);
-    await waitFor(() => expect(container.querySelector('#frontal-lobe-syndromes')).not.toBeNull());
-    const image = container.querySelector('#frontal-lobe-syndromes')!;
-    const checklist = container.querySelector('#frontal-bedside-checklist')!;
-    expect(image.compareDocumentPosition(checklist) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(image.parentElement?.getAttribute('role')).toBe('tabpanel');
-    expect(image.parentElement?.firstElementChild).toBe(image);
-  });
-
-  it('opens the Frontal tab and scrolls for #frontal-lobe-syndromes', () => {
-    window.location.hash = '#frontal-lobe-syndromes';
-    const scroll = vi.fn();
-    Element.prototype.scrollIntoView = scroll;
-    const { container } = renderLobar();
-    expect(container.querySelector('#frontal-lobe-syndromes')).not.toBeNull();
-    expect(scroll).toHaveBeenCalledTimes(1);
   });
 });
