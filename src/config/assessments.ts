@@ -131,6 +131,19 @@ export const assessments: Assessment[] = [
     items: 18,
   },
   {
+    // camelCase id on purpose: CategoryBrowser navigates to /assessment/<id>, and the route is /assessment/frontalLobe.
+    id: 'frontalLobe',
+    name: 'Frontal Lobe',
+    abbreviation: '',
+    description: '',
+    category: ASSESSMENT_CATEGORIES.COGNITIVE,
+    subcategory: 'Executive Function',
+    component: null,
+    icon: '🧠',
+    duration: '',
+    items: 0,
+  },
+  {
     id: 'consciousness',
     name: 'Consciousness Assessment',
     abbreviation: 'CA',
