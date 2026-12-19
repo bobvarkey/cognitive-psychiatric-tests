@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { FRONTAL_LOBE_SYNDROMES_ID } from '@/data/frontalAnchors';
 import frontalLobeSyndromesImg from '@/assets/frontal-lobe-syndromes.png';
 
-export const FRONTAL_LOBE_SYNDROMES_ID = 'frontal-lobe-syndromes';
 const TITLE = 'Frontal Lobe Syndromes';
 
 export function FrontalLobeSyndromesImage() {

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -25,15 +25,8 @@ import {
 } from '@/data/lobarFunctions';
 import { copyResultsToClipboard } from '@/lib/copyResults';
 import { useRegisterResult } from '@/components/results/useRegisterResult';
-import {
-  FrontalBedsideChecklist,
-  FRONTAL_BEDSIDE_CHECKLIST_ID,
-  FRONTAL_FAB_ID,
-} from '@/components/FrontalBedsideChecklist';
-import {
-  FrontalLobeSyndromesImage,
-  FRONTAL_LOBE_SYNDROMES_ID,
-} from '@/components/FrontalLobeSyndromesImage';
+import { Navigate, useLocation } from 'react-router-dom';
+import { FRONTAL_LOBE_ROUTE, frontalAnchorFromHash } from '@/data/frontalAnchors';
 
 interface LobarFunctionsAssessmentProps {
   onBack: () => void;
@@ -71,21 +64,20 @@ function statusLabelClass(status: ResponseStatus): string {
   }
 }
 
-export default function LobarFunctionsAssessment({ onBack }: LobarFunctionsAssessmentProps) {
+// Old deep links to the frontal syndromes image / checklist / FAB now live on the Frontal Lobe page.
+export default function LobarFunctionsAssessment(props: LobarFunctionsAssessmentProps) {
+  const { hash } = useLocation();
+  if (frontalAnchorFromHash(hash)) {
+    return <Navigate to={`${FRONTAL_LOBE_ROUTE}${hash}`} replace />;
+  }
+  return <LobarFunctionsContent {...props} />;
+}
+
+function LobarFunctionsContent({ onBack }: LobarFunctionsAssessmentProps) {
   const { isMl } = useLanguage();
-  // Deep links to the frontal syndromes image / checklist / FAB anchors open the Frontal tab.
-  const frontalAnchor = [FRONTAL_LOBE_SYNDROMES_ID, FRONTAL_BEDSIDE_CHECKLIST_ID, FRONTAL_FAB_ID].find(
-    (id) => typeof window !== 'undefined' && window.location.hash === `#${id}`,
-  );
-  const [activeTab, setActiveTab] = useState(frontalAnchor ? 'frontal' : LOBAR_TAB_ORDER[0].id);
+  const [activeTab, setActiveTab] = useState(LOBAR_TAB_ORDER[0].id);
   const [results, setResults] = useState<Record<string, TestResult>>({});
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (frontalAnchor) document.getElementById(frontalAnchor)?.scrollIntoView?.();
-    // Only on first load; later tab changes must not re-scroll.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const handleStatus = (testId: string, status: ResponseStatus) => {
     setResults((prev) => ({
@@ -497,7 +489,6 @@ export default function LobarFunctionsAssessment({ onBack }: LobarFunctionsAsses
 
           {LOBAR_LOBES.map((lobe) => (
             <TabsContent key={lobe.id} value={lobe.id} className="space-y-4">
-              {lobe.id === 'frontal' && <FrontalLobeSyndromesImage />}
               <Card>
                 <CardHeader>
                   <CardTitle className="text-xl">{lobe.title}</CardTitle>
@@ -520,7 +511,6 @@ export default function LobarFunctionsAssessment({ onBack }: LobarFunctionsAsses
                   </div>
                 </div>
               ))}
-              {lobe.id === 'frontal' && <FrontalBedsideChecklist />}
             </TabsContent>
           ))}
 

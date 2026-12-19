@@ -21,7 +21,9 @@ export const AssessmentCard = ({ assessment, onClick }: AssessmentCardProps) => 
             <h3 className="font-semibold text-foreground text-sm leading-tight">
               {assessment.name}
             </h3>
-            <p className="text-xs text-muted-foreground mt-1">{assessment.abbreviation}</p>
+            {assessment.abbreviation && (
+              <p className="text-xs text-muted-foreground mt-1">{assessment.abbreviation}</p>
+            )}
           </div>
         </div>
       </div>
@@ -32,16 +34,18 @@ export const AssessmentCard = ({ assessment, onClick }: AssessmentCardProps) => 
       </p>
 
       {/* Metadata */}
-      <div className="flex items-center gap-4 mb-4 text-xs text-muted-foreground">
-        <div className="flex items-center gap-1">
-          <Clock className="h-3 w-3" />
-          <span>{assessment.duration}</span>
+      {assessment.duration && (
+        <div className="flex items-center gap-4 mb-4 text-xs text-muted-foreground">
+          <div className="flex items-center gap-1">
+            <Clock className="h-3 w-3" />
+            <span>{assessment.duration}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <BookOpen className="h-3 w-3" />
+            <span>{assessment.items} items</span>
+          </div>
         </div>
-        <div className="flex items-center gap-1">
-          <BookOpen className="h-3 w-3" />
-          <span>{assessment.items} items</span>
-        </div>
-      </div>
+      )}
 
       {/* Tags */}
       <div className="flex flex-wrap gap-2 mb-4">
