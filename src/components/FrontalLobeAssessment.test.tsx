@@ -18,7 +18,7 @@ import LobarFunctionsAssessment from './LobarFunctionsAssessment';
 import { AssessmentSelector, assessments } from './AssessmentSelector';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 
-const ANCHORS = ['frontal-lobe-syndromes', 'frontal-bedside-checklist', 'frontal-fab'];
+const ANCHORS = ['frontal-lobe-syndromes', 'frontal-lobe-function-tests', 'frontal-bedside-checklist', 'frontal-fab'];
 const LOCKED = 'This assessment is part of Cognito Pro.';
 
 const Probe = () => {
@@ -87,19 +87,32 @@ describe('Frontal Lobe list entry', () => {
 });
 
 describe('FrontalLobeAssessment page', () => {
-  it('renders the heading, then the image, checklist and FAB in order with their anchors', () => {
+  it('renders the heading, then the images, checklist and FAB in order with their anchors', () => {
     const { container } = renderRoutes('/assessment/frontalLobe');
     expect(screen.getByRole('heading', { name: 'Frontal Lobe', level: 1 })).toBeInTheDocument();
     const els = ANCHORS.map((id) => container.querySelector(`#${id}`));
     els.forEach((el) => expect(el).not.toBeNull());
     expect(within(els[0] as HTMLElement).getByAltText('Frontal Lobe Syndromes')).toBeInTheDocument();
-    expect(within(els[1] as HTMLElement).getByRole('heading', { name: 'Practical Bedside Frontal Lobe Examination Checklist' })).toBeInTheDocument();
-    expect(els[2]!.textContent).toContain('Frontal Assessment Battery');
-    for (let i = 0; i < 2; i++) {
+    expect(within(els[1] as HTMLElement).getByAltText('Frontal Lobe Function Tests')).toBeInTheDocument();
+    expect(within(els[2] as HTMLElement).getByRole('heading', { name: 'Practical Bedside Frontal Lobe Examination Checklist' })).toBeInTheDocument();
+    expect(els[3]!.textContent).toContain('Frontal Assessment Battery');
+    for (let i = 0; i < ANCHORS.length - 1; i++) {
       expect(els[i]!.compareDocumentPosition(els[i + 1]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
     const heading = screen.getByRole('heading', { name: 'Frontal Lobe', level: 1 });
     expect(heading.compareDocumentPosition(els[0]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('opens the Frontal Lobe Function Tests chart in an enlarged dialog from /assessment/frontalLobe', async () => {
+    renderRoutes('/assessment/frontalLobe');
+    fireEvent.click(screen.getByRole('button', { name: 'Frontal Lobe Function Tests' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Frontal Lobe Function Tests' });
+    const big = within(dialog).getByAltText('Frontal Lobe Function Tests');
+    expect(big.className).toContain('object-contain');
+    expect(big.className).toContain('max-w-[95vw]');
+    expect(big.className).toContain('max-h-[85vh]');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
   it('calls onBack from the Back button', () => {
@@ -137,6 +150,7 @@ describe('Lobar Functions Frontal tab', () => {
     ANCHORS.forEach((id) => expect(container.querySelector(`#${id}`)).toBeNull());
     expect(screen.queryByText('Practical Bedside Frontal Lobe Examination Checklist')).toBeNull();
     expect(screen.queryByAltText('Frontal Lobe Syndromes')).toBeNull();
+    expect(screen.queryByAltText('Frontal Lobe Function Tests')).toBeNull();
     expect(screen.getByText('Localization hint')).toBeInTheDocument();
     expect(container.querySelector('[role="tabpanel"] .grid')).not.toBeNull();
   });

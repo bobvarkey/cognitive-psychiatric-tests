@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { FrontalBedsideChecklist } from '@/components/FrontalBedsideChecklist';
 import { FrontalLobeSyndromesImage } from '@/components/FrontalLobeSyndromesImage';
+import { FrontalLobeFunctionTestsImage } from '@/components/FrontalLobeFunctionTestsImage';
 import { frontalAnchorFromHash } from '@/data/frontalAnchors';
 
 interface FrontalLobeAssessmentProps {
@@ -32,6 +33,7 @@ export default function FrontalLobeAssessment({ onBack }: FrontalLobeAssessmentP
         </div>
         <h1 className="text-2xl md:text-3xl font-bold">Frontal Lobe</h1>
         <FrontalLobeSyndromesImage />
+        <FrontalLobeFunctionTestsImage />
         <FrontalBedsideChecklist />
       </div>
     </div>
