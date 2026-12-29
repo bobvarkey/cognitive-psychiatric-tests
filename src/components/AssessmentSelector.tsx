@@ -86,6 +86,7 @@ const AcbAssessment = lazy(() => import('@/components/AcbAssessment').then((m) =
 const AlcoholUnitsCalculator = lazy(() => import('@/components/AlcoholUnitsCalculator').then((m) => ({ default: m.AlcoholUnitsCalculator })));
 const BrainFogAssessment = lazy(() => import('@/components/BrainFogAssessment').then((m) => ({ default: m.BrainFogAssessment })));
 const LateOnsetPsychosisAssessment = lazy(() => import('@/components/LateOnsetPsychosisAssessment').then((m) => ({ default: m.LateOnsetPsychosisAssessment })));
+const LumbarPunctureTriageAssessment = lazy(() => import('@/components/LumbarPunctureTriageAssessment'));
 const SmdsSfAssessment = lazy(() => import('@/components/SmdsSfAssessment').then((m) => ({ default: m.SmdsSfAssessment })));
 const TobaccoNicotineDependence = lazy(() => import('@/components/TobaccoNicotineDependence').then((m) => ({ default: m.TobaccoNicotineDependence })));
 const AntipsychoticMetabolicAssessment = lazy(() => import('@/components/AntipsychoticMetabolicAssessment').then((m) => ({ default: m.AntipsychoticMetabolicAssessment })));
@@ -153,7 +154,7 @@ export type AssessmentKey =
   | 'sudep-7' | 'sudep-safety'
   | 'isi' | 'berlin' | 'psqi' | 'fosq' | 'irls' | 'asrs-sleep' | 'cataplexy' | 'sdq'
   | 'adhd-outpatient' | 'opd-psych-eval' | 'fast' | 'cdr'
-  | 'late-onset-psychosis' | 'pid5-unified' | 'audit' | 'alcohol-units'
+  | 'late-onset-psychosis' | 'lumbar-puncture-triage' | 'pid5-unified' | 'audit' | 'alcohol-units'
   | 'ciwa-ar' | 'sds' | 'smds-sf' | 'antipsychotic-metabolic' | 'ssri-adverse'
   | 'audit-c' | 'alcohol-symptom-checklist' | 'alcohol-screening-approach'
   | 'chs' | 'fibromyalgia' | 'brain-fog' | 'somaticDelusions'
@@ -201,6 +202,7 @@ export const assessments: AssessmentInfo[] = [
   // ─── Psychosis ───
   { key: 'delusions', name: 'Delusions', subtitle: 'Delusional Themes', icon: Eye, gradient: 'from-rose-500 to-red-600', category: ['psychosis'], description: 'Checklist of common delusional themes (persecutory, grandiose, somatic, etc.) to aid clinical characterisation.' },
   { key: 'late-onset-psychosis', name: 'Late-Onset Psychosis', subtitle: 'Classification & Workup', icon: Brain, gradient: 'from-indigo-500 to-purple-600', category: ['psychosis'], description: 'Decision-support tool for new-onset psychosis in later life — classifies delirium, dementia-related, secondary/organic, substance-induced, mood-related and late-onset schizophrenia spectrum presentations, with a full history, laboratory, targeted, neuroimaging and risk-management workup checklist.' },
+  { key: 'lumbar-puncture-triage', name: 'Lumbar Puncture Triage', subtitle: 'New-Onset Psychosis', icon: FlaskConical, gradient: 'from-teal-500 to-cyan-600', category: ['psychosis'], description: 'Tiered lumbar puncture triage for psychiatric syndromes, including new-onset psychosis: red flags, conditional findings, specific CSF questions, and typical primary psychiatric course.' },
   { key: 'bprs', name: 'BPRS', subtitle: 'Brief Psychiatric', icon: ClipboardList, gradient: 'from-indigo-500 to-violet-600', category: ['psychosis'], description: 'Add a copyable TXT report generator for SAPS, CRDPSS, and PSYRATS. Have a back button to the Previous test OR Next test on each page' },
   { key: 'sapsSans', name: 'SAPS / SANS', subtitle: 'Pos & Neg Symptoms', icon: Sparkles, gradient: 'from-purple-500 to-fuchsia-600', category: ['psychosis'], description: 'Add a copyable TXT report generator for SAPS, CRDPSS, and PSYRATS. Have a back button to the Previous test OR Next test on each page' },
   { key: 'crdpss', name: 'CRDPSS', subtitle: 'DSM-5 Dimensions', icon: Gauge, gradient: 'from-sky-500 to-indigo-600', category: ['psychosis'], description: 'Add a copyable TXT report generator for SAPS, CRDPSS, and PSYRATS. Have a back button to the Previous test OR Next test on each page' },
@@ -607,6 +609,7 @@ export const AssessmentSelector = () => {
       'combined-cognitive': true,
       'brain-fog': true,
       'late-onset-psychosis': true,
+      'lumbar-puncture-triage': true,
       fibromyalgia: true,
       'opd-psych-eval': true,
       'adhd-outpatient': true,
@@ -702,6 +705,7 @@ export const AssessmentSelector = () => {
         'combined-cognitive': CombinedCognitiveAssessment,
         'brain-fog': BrainFogAssessment,
         'late-onset-psychosis': LateOnsetPsychosisAssessment,
+        'lumbar-puncture-triage': LumbarPunctureTriageAssessment,
         fibromyalgia: FibromyalgiaAssessment,
         'opd-psych-eval': OpdPsychEvalAssessment,
         'adhd-outpatient': AdhdOutpatientFlowAssessment,
