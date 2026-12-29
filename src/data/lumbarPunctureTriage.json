@@ -1,0 +1,89 @@
+{
+  "title": "Lumbar puncture triage in psychiatric syndromes",
+  "source": "User-provided flowchart image; transcribed into a decision algorithm",
+  "entry_condition": {
+    "psychiatric_syndrome": true,
+    "presentations": ["acute", "subacute", "severe", "chronic", "treatment-resistant"]
+  },
+  "evaluation_order": ["tier_a", "tier_b", "tier_c", "tier_d"],
+  "decision_rule": "Evaluate tiers in order. A yes result gives that tier's disposition; a no result proceeds to the next tier. If tier D is no, reassess tier B or C or seek specialist multidisciplinary team review.",
+  "tiers": {
+    "tier_a": {
+      "question": "At least one red flag?",
+      "operator": "any",
+      "criteria": [
+        "Catatonia or new motor symptoms",
+        "New-onset seizures or status epilepticus",
+        "Altered consciousness or delirium",
+        "Autonomic instability",
+        "Rapid or progressive cognitive decline",
+        "Focal neurological signs",
+        "Febrile prodrome close to onset",
+        "Tumour or paraneoplastic context",
+        "Visual hallucinations",
+        "Other red flags"
+      ],
+      "yes": {
+        "disposition": "Timing-sensitive lumbar puncture",
+        "timing": "As soon as possible or within a week"
+      },
+      "no": "tier_b"
+    },
+    "tier_b": {
+      "question": "Any tier B criterion?",
+      "operator": "any",
+      "criteria": [
+        "Abnormal or borderline MRI, EEG, or brain FDG-PET",
+        "Clinically relevant serum neural antibodies (neural autoantibodies)",
+        "Immune clues in blood",
+        "High-risk context: tumour, recent viral encephalitis, or immune-checkpoint inhibitors",
+        "Neurological features during the course of a neuroimmune psychiatric syndrome"
+      ],
+      "immune_clues_in_blood_examples": [
+        "Antinuclear antibody (ANA)",
+        "Extractable nuclear antigen (ENA)",
+        "Antiphospholipid antibody",
+        "Anti-TPO",
+        "Anti-TG or anti-TSH",
+        "Antineutrophil cytoplasmic antibody (ANCA)"
+      ],
+      "additional_instructions_from_figure": [
+        "Consider brain FDG-PET if MRI or EEG does not reveal abnormal findings",
+        "For specified exceptions, follow tier A; the exceptions are not specified in the provided image"
+      ],
+      "yes": {
+        "disposition": "Conditional lumbar puncture",
+        "timing": "Within weeks"
+      },
+      "no": "tier_c"
+    },
+    "tier_c": {
+      "question": "Is there a specific CSF question?",
+      "operator": "any",
+      "criteria": [
+        {
+          "clinical_scenario": "Progressive cognitive syndrome",
+          "targeted_testing": "Targeted neurodegeneration panel"
+        },
+        {
+          "clinical_scenario": "Suspected CNS autoimmune, infectious, neoplastic, or neurodegenerative disease",
+          "targeted_testing": "Targeted diagnostic panel; include Borrelia burgdorferi or syphilis testing if suspected"
+        }
+      ],
+      "yes": {
+        "disposition": "Selective lumbar puncture",
+        "purpose": "Answer the specific clinical question"
+      },
+      "no": "tier_d"
+    },
+    "tier_d": {
+      "question": "A typical primary psychiatric course?",
+      "criteria": ["Stable course plus good treatment response and remission of symptoms"],
+      "yes": {"disposition": "Lumbar puncture not routinely indicated"},
+      "no": {
+        "disposition": "Atypical or uncertain course",
+        "next_steps": ["Reassess tier B", "Reassess tier C", "Seek specialist multidisciplinary team review"]
+      }
+    }
+  }
+}

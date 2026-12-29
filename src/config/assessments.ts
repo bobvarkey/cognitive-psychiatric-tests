@@ -116,6 +116,18 @@ export const assessments: Assessment[] = [
     duration: '10 min',
     items: 6,
   },
+  {
+    id: 'lumbar-puncture-triage',
+    name: 'Lumbar Puncture Triage',
+    abbreviation: 'LP Triage',
+    description: 'Tiered lumbar puncture triage for psychiatric syndromes, including new-onset psychosis',
+    category: ASSESSMENT_CATEGORIES.PSYCHIATRIC,
+    subcategory: 'Psychosis',
+    component: null,
+    icon: '🧪',
+    duration: '5 min',
+    items: 17,
+  },
 
   // Neurological Assessments
   {
